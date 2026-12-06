@@ -4,8 +4,8 @@ export const maxImages = 3
 export const giftFields = [
   { key: 'product', label: '欲しいもの・商品名', share: '商品名', max: 180, placeholder: '例　ブレスレット' },
   { key: 'brand', label: 'ブランド名', share: 'ブランド', max: 100, placeholder: 'ブランドやお店の名前' },
-  { key: 'color', label: '欲しい色', share: '色', max: 80, placeholder: '例　アイボリー' },
-  { key: 'size', label: 'サイズ', share: 'サイズ', max: 80, placeholder: '例　Mサイズ' },
+  { key: 'color', label: '欲しい色', share: '色', max: 80, placeholder: '例　ピンクゴールド' },
+  { key: 'size', label: 'サイズ', share: 'サイズ', max: 80, placeholder: '例　17㎝' },
   { key: 'url', label: '商品URL', share: '商品URL', max: 1500, placeholder: 'https://…' },
   { key: 'notes', label: 'その他の要望', share: 'その他の要望', max: 1200, placeholder: '具体的な商品が決まっていなくても、自由に書いてね。' },
 ] as const
