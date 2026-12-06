@@ -10,10 +10,10 @@ export const giftFields = [
   { key: 'notes', label: 'その他の要望', share: 'その他の要望', max: 1200, placeholder: '具体的な商品が決まっていなくても、自由に書いてね。' },
 ] as const
 export type GiftKey = typeof giftFields[number]['key']
-export type Draft = Record<GiftKey, string> & { surprise: boolean; message: string }
+export type Draft = Record<GiftKey, string> & { message: string }
 export type Photo = { url: string; name: string }
 export const messageLimit = 1800
-export const emptyDraft: Draft = { product: '', brand: '', color: '', size: '', url: '', notes: '', message: '', surprise: false }
+export const emptyDraft: Draft = { product: '', brand: '', color: '', size: '', url: '', notes: '', message: '' }
 
 export function restoreDraft(json: string | null): Draft {
   const result = { ...emptyDraft }
@@ -26,7 +26,6 @@ export function restoreDraft(json: string | null): Draft {
       if (typeof saved[key] === 'string') result[key] = saved[key].slice(0, max)
     }
     if (typeof saved.message === 'string') result.message = saved.message.slice(0, messageLimit)
-    result.surprise = saved.surprise === true
   } catch {
     // A stale draft can contain invalid JSON.
   }
@@ -34,18 +33,16 @@ export function restoreDraft(json: string | null): Draft {
 }
 
 export function giftEntries(draft: Draft) {
-  return draft.surprise
-    ? [{ label: 'サンタさんにおまかせ♡', value: '' }]
-    : giftFields.flatMap(({ key, share }) => {
-      const value = draft[key].trim()
-      return value ? [{ label: share, value }] : []
-    })
+  return giftFields.flatMap(({ key, share }) => {
+    const value = draft[key].trim()
+    return value ? [{ label: share, value }] : []
+  })
 }
 
 export function letterText(draft: Draft) {
   const sections = [`🎄 ${site.name} 🎄`, `💌 ${site.recipient}からサンタさんへ`]
   const gifts = giftEntries(draft)
-  if (gifts.length) sections.push(['🎁 欲しいプレゼント', ...gifts.map(({ label, value }) => value ? `${label}：${value}` : label)].join('\n'))
+  if (gifts.length) sections.push(['🎁 欲しいプレゼント', ...gifts.map(({ label, value }) => `${label}：${value}`)].join('\n'))
   if (draft.message.trim()) sections.push(`💗 サンタさんへのメッセージ\n${draft.message.trim()}`)
   sections.push(site.copy.greeting)
   return sections.join('\n\n')

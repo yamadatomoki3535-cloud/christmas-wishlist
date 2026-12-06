@@ -19,10 +19,9 @@ test('formats the letter for LINE and omits unfilled fields', () => {
   assert.doesNotThrow(() => lineShareUrl('\ud800'))
 })
 
-test('surprise omits gift details and an empty optional message', () => {
-  const result = letterText({ ...emptyDraft, surprise: true, product: 'バッグ', message: ' ' })
-  assert.ok(result.includes('🎁 欲しいプレゼント\nサンタさんにおまかせ♡'))
-  assert.ok(!result.includes('バッグ'))
+test('omits empty gifts and an empty optional message', () => {
+  const result = letterText({ ...emptyDraft, message: ' ' })
+  assert.ok(!result.includes('🎁'))
   assert.ok(!result.includes('💗'))
 })
 
@@ -30,7 +29,7 @@ test('draft restoration handles invalid data and preserves valid text', () => {
   assert.deepEqual(restoreDraft('{'), emptyDraft)
   assert.deepEqual(restoreDraft(null), emptyDraft)
   assert.deepEqual(restoreDraft(JSON.stringify({ product: 'マフラー', brand: 5, surprise: true })), {
-    ...emptyDraft, product: 'マフラー', surprise: true,
+    ...emptyDraft, product: 'マフラー',
   })
   assert.equal(restoreDraft(JSON.stringify({ message: 'a'.repeat(1801) })).message.length, 1800)
 })

@@ -58,7 +58,7 @@ test('published subpath, photo selection, review, LINE text, and downloadable PN
   expect(failed).toEqual([])
 })
 
-test('reload restores drafts, surprise skips gift fields, copy and delete work', async ({ page, browserName }) => {
+test('reload restores drafts, and copy and delete work', async ({ page, browserName }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'clipboard', { value: {
       writeText: async (value: string) => sessionStorage.setItem('clipboard-test', value),
@@ -73,15 +73,13 @@ test('reload restores drafts, surprise skips gift fields, copy and delete work',
   await openLetter(page)
   await expect(page.getByLabel('欲しいもの・商品名')).toHaveValue('バッグ')
   await expect(page.locator('.thumb img')).toHaveCount(0)
-  await page.getByRole('checkbox', { name: 'サンタさんにおまかせ♡' }).check()
-  await expect(page.getByLabel('欲しいもの・商品名')).toHaveCount(0)
+  await expect(page.getByRole('checkbox', { name: 'サンタさんにおまかせ♡' })).toHaveCount(0)
   await page.getByRole('button', { name: '次へ進む ♡' }).click()
   await page.getByRole('button', { name: /サンタさんに手紙を届ける/ }).click()
   await page.getByRole('button', { name: '手紙の内容をコピーする' }).click()
   await expect(page.getByText('手紙をコピーしました。')).toBeVisible()
   const copied = await page.evaluate(() => sessionStorage.getItem('clipboard-test'))
-  expect(copied).toContain('サンタさんにおまかせ♡')
-  expect(copied).not.toContain('バッグ')
+  expect(copied).toContain('商品名：バッグ')
   page.once('dialog', dialog => dialog.accept())
   await page.getByRole('button', { name: '回答内容を削除する' }).click()
   await expect(page.getByText('このブラウザの回答を削除しました。')).toBeVisible()

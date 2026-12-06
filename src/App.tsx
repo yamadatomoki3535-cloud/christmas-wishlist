@@ -104,7 +104,6 @@ export default function App() {
     setDeleted(true)
   }
 
-  const visiblePhotos = draft.surprise ? [] : photos
   return <div className={`site-shell ${step === 'complete' ? 'site-shell--done' : ''}`}>
     <Particles celebration={step === 'complete'} />
     <header className="masthead"><Heart size={17} fill="currentColor" aria-hidden="true" /><span>{site.name}</span></header>
@@ -114,9 +113,9 @@ export default function App() {
         {step === 'welcome' && <Welcome visited={visited} start={() => { setVisited(true); setDeleted(false); setStep('gift') }} />}
         {step === 'gift' && <Gift draft={draft} update={update} photos={photos} add={files => void add(files)} remove={remove}
           adding={adding} photoError={photoError} back={() => setStep('welcome')} next={() => setStep('letter')} />}
-        {step === 'letter' && <Letter draft={draft} photos={visiblePhotos} message={value => update({ message: value })}
+        {step === 'letter' && <Letter draft={draft} photos={photos} message={value => update({ message: value })}
           back={() => setStep('gift')} finish={() => setStep('complete')} />}
-        {step === 'complete' && <Complete text={letterText(draft)} photos={visiblePhotos} back={() => setStep('letter')} />}
+        {step === 'complete' && <Complete text={letterText(draft)} photos={photos} back={() => setStep('letter')} />}
       </motion.div>
     </main>
     <footer className="footer">

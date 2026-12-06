@@ -106,10 +106,6 @@ img { max-width: 100%; }
 @keyframes wiggle { 0%, 65%, 100% { transform: rotate(0); } 75% { transform: rotate(-7deg) translateY(-4px); } 89% { transform: rotate(6deg); } }
 .emblem--letter .seal, .delivery .seal { border-width: 1px; }
 .emblem--letter .seal svg, .delivery .seal svg { width: 67%; height: auto; }
-.surprise { display: flex; align-items: center; gap: 10px; padding: 8px 12px; min-height: 54px; border: 1px solid #eec7d2; border-radius: 15px; background: var(--pink); color: var(--deep); font-size: .91rem; font-weight: 700; cursor: pointer; }
-.surprise svg { color: var(--rose); }
-.surprise:has(:checked) { border-color: #ba6880; background: #fce0e8; }
-.surprise input { margin-left: auto; width: 21px; height: 21px; accent-color: var(--deep); }
 .gift-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
 .gift-fields > :first-child, .gift-fields > :last-child { grid-column: 1 / -1; }
 .field { display: grid; gap: 6px; min-width: 0; }
