@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env*
+*.local
+*.pem
+*.key
+*.csv
+private/
+answers/
+playwright-report/
+test-results/
